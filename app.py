@@ -23,12 +23,6 @@ if not re.fullmatch(r'[A-Z0-9.-]{1,12}', ticker):
     st.stop()
 user_agent = st.text_input('SEC User-Agent: your name and email', os.getenv('SEC_USER_AGENT', ''))
 output = ROOT / 'outputs'
-# Expand the submitted evidence bundle once; edits then persist in outputs/.
-output.mkdir(exist_ok=True)
-for name, content in json.loads((ROOT / 'data.json').read_text()).items():
-    target = output / name
-    if not target.exists():
-        target.write_text(content)
 if st.button('Download current SEC facts'):
     with st.spinner('Fetching SEC facts…'):
         run = subprocess.run([sys.executable, str(ROOT / 'edgar.py'), ticker,

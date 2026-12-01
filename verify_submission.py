@@ -3,13 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from panel import INVESTORS, SLUGS, audit_memos, printed_report, panel_checks
-import tempfile
-BUNDLE_ROOT = Path(__file__).parent
-_TEMP = tempfile.TemporaryDirectory()
-ROOT = Path(_TEMP.name)
-(ROOT / 'outputs').mkdir()
-for name, content in json.loads((BUNDLE_ROOT / 'data.json').read_text()).items():
-    (ROOT / 'outputs' / name).write_text(content)
+ROOT = Path(__file__).parent
 
 def verify():
     expected = {
